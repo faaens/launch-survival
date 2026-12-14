@@ -8,6 +8,7 @@ Pools that vanished from the API count as dead with a -100% return.
 """
 from __future__ import annotations
 
+import csv
 import json
 import sqlite3
 import statistics as st
@@ -90,10 +91,34 @@ def build(db: sqlite3.Connection) -> dict:
     }
 
 
+def export_csv(db: sqlite3.Connection, path: str) -> int:
+    """One row per pool with its checks, so every number on the page can be traced to Solana addresses."""
+    checks = defaultdict(dict)
+    for addr, h, liq, price, vol in db.execute("select address, horizon, liquidity, price, volume_h24 from checks"):
+        checks[addr][h] = (liq, price, vol)
+    cols = ["pool", "token_mint", "launchpad", "created_at", "first_seen", "liquidity0_usd", "price0_usd"]
+    for h in HORIZONS:
+        cols += [f"liquidity_{h}_usd", f"price_{h}_usd", f"volume24h_{h}_usd"]
+    n = 0
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        for addr, token, dex, created, seen, liq0, p0 in db.execute(
+                "select address, token, dex, created_at, first_seen, liquidity0, price0 from pools order by created_at"):
+            row = [addr, token, dex, created, seen, liq0, p0]
+            for h in HORIZONS:
+                row += list(checks[addr].get(h, (None, None, None)))
+            w.writerow(row)
+            n += 1
+    return n
+
+
 def main() -> None:
     db_path = sys.argv[1] if len(sys.argv) > 1 else "survival.db"
     out = sys.argv[2] if len(sys.argv) > 2 else "docs/data.json"
-    data = build(sqlite3.connect(f"file:{db_path}?mode=ro", uri=True))
+    db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    data = build(db)
+    export_csv(db, out.rsplit("/", 1)[0] + "/pools.csv" if "/" in out else "pools.csv")
     with open(out, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1)
     print(out, data["pools"], "pools", {h: v.get("all", {}).get("n", 0) for h, v in data["horizons"].items()})

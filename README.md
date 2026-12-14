@@ -29,7 +29,7 @@ A pool that the API no longer returns on two tries in a row counts as vanished (
 
 ## How Solana is used
 
-The subject of the study is Solana itself: every pool is a Solana program account (Pump.fun bonding curves, PumpSwap, Meteora and Raydium pools) and every token is a Solana SPL or Token-2022 mint. Pool and token addresses in `data.json` are Solana addresses, and the launchpad breakdown is the set of Solana programs that created the pools. The dashboard links back to the data, so any pool can be checked on a Solana explorer.
+The subject of the study is Solana itself: every pool is a Solana program account (Pump.fun bonding curves, PumpSwap, Meteora and Raydium pools) and every token is a Solana SPL or Token-2022 mint. The launchpad breakdown is the set of Solana programs that created the pools. [`docs/pools.csv`](https://fogvale.github.io/launch-survival/pools.csv) lists every pool address and token mint with its checks, so any number on the page can be traced to accounts on a Solana explorer.
 
 ## Method and limits
 
@@ -53,7 +53,7 @@ Python 3.10+ with the standard library only. `publish.sh` regenerates `docs/data
 ## Files
 
 - `survival/collect.py`: collector (CoinGecko onchain API → SQLite).
-- `survival/report.py`: metrics → `docs/data.json`.
+- `survival/report.py`: metrics → `docs/data.json`, and every pool with its checks → `docs/pools.csv`.
 - `docs/`: the static dashboard (GitHub Pages).
 - `tests/test_report.py`: metric tests.
 
