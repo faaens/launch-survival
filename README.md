@@ -6,7 +6,7 @@ Live dashboard: **https://fogvale.github.io/launch-survival/**
 
 Launch Survival records every new Solana pool that CoinGecko's onchain API reports, then checks each pool again 1, 6 and 24 hours after it was created. It answers three questions a trader, a launchpad or a researcher cares about:
 
-- **Still trading:** did the pool have at least one trade since the previous checkpoint?
+- **Still trading:** did the pool have at least one trade since the previous checkpoint (for the 1h check: since our first look, about two minutes after launch)?
 - **Tradable:** does it still report at least $1,000 of liquidity?
 - **Price:** median change from the first price we saw, and the share of pools above it.
 
@@ -33,7 +33,7 @@ The subject of the study is Solana itself: every pool is a Solana program accoun
 
 ## Method and limits
 
-- **Still trading** at the 1h check means the last-trade price changed since we first saw the pool. At 6h and 24h it means the 24-hour volume grew or the price moved since the previous check. A trade at an unchanged price can be missed, and a quiet pool can come back later.
+- **Still trading** at the 1h check means the last-trade price changed since we first saw the pool, about two minutes after creation; trades in those first minutes are not counted. At 6h and 24h it means the 24-hour volume grew or the price moved since the previous check. A trade at an unchanged price can be missed, and a quiet pool can come back later.
 - **Liquidity** is what the API reports. Some pools report odd values (for example near-zero reserves next to high volume), which is why trading activity, not liquidity, is the main survival metric.
 - The **first price** is the price when we first saw the pool, usually within a few minutes of creation, not the very first trade.
 - One token can have several pools (for example a Pump.fun bonding curve and, after it graduates, a PumpSwap pool). Each pool is counted on its own.

@@ -8,7 +8,7 @@ const percent = n => n == null ? "—" : n.toFixed(1).replace("-", "−") + "%";
 const timestamp = iso => new Date(iso).toUTCString().slice(5, -4) + " UTC";
 const checks = ["1h", "6h", "24h"];
 const intervals = {
-  "1h": "in their first hour",
+  "1h": "between their first few minutes and the one-hour mark",
   "6h": "between hours 1 and 6",
   "24h": "between hours 6 and 24"
 };
@@ -29,9 +29,9 @@ function render(data) {
   if (latest) {
     const { trading_pct, n } = horizons[latest].all;
     byId("headline").innerHTML = `<strong>${percent(100 - trading_pct)}</strong>
-      <span>of new Solana pools showed no trading activity ${intervals[latest]}.</span>`;
+      <span>of new Solana pools had no trades ${intervals[latest]}.</span>`;
     byId("lede").innerHTML = `Of the <b>${count(pools)}</b> pools recorded, <b>${count(n)}</b> reached the ${latest} check.
-      We detected trades in <b>${percent(trading_pct)}</b> of those pools.`;
+      We detected trades in <b>${percent(trading_pct)}</b> of those pools${latest === "1h" ? " after our first look, about two minutes after launch" : ""}.`;
   } else {
     byId("lede").textContent = `${count(pools)} pools recorded. The headline will update once 50 pools have been checked at the same age.`;
   }
