@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -22,7 +22,7 @@
     </article>
     <section>
       <h2>Still trading</h2>
-      <p>Share of checked pools with at least one detected trade since the previous check. Each bar spans 0–100%.</p>
+      <p>Share of pools with at least one buy or sell in the 30 minutes before each check. The window is the same at every age, so columns compare fairly. ± is the 95% interval.</p>
       <div id="survival"></div>
     </section>
     <section>
@@ -39,8 +39,9 @@
       <h2>How we counted</h2>
       <div>
         <p><b>Recording window.</b> <span id="window"></span> We recorded new Solana pools from GeckoTerminal through the keyless public <a href="https://www.coingecko.com/en/api">CoinGecko onchain API</a> endpoint <code>new_pools</code>. We check pools with <code>pools/multi</code> at 1, 6 and 24 hours after creation.</p>
-        <p><b>Trading activity.</b> We first see a pool about two minutes after it is created (never more than four). At the 1h check a pool counts as trading if its last-trade price moved since then, so trades in the first two minutes are not counted. Later, a price change or an increase in 24-hour volume signals a trade. This can miss trades at unchanged prices. A pool can resume trading after a quiet interval.</p>
-        <p><b>Liquidity and price.</b> Some pools report unusual liquidity, so we use activity to measure survival. The first price we see may be minutes after creation. Pools that vanish from the API count as inactive with a −100% return.</p>
+        <p><b>Trading activity.</b> At each check we read the pool's buy and sell counts for the last 30 minutes (<code>transactions.m30</code>). A pool counts as trading if that count is above zero. A quiet pool can trade again later. Checks made before we started storing these counts (the first hours of the window) are left out of this metric.</p>
+        <p><b>Liquidity and price.</b> Some pools report unusual liquidity, so we use activity to measure survival. The first price we see may be minutes after creation. Pools that vanish from the API (missing on two checks in a row) count as inactive with a −100% return; a pool that is present but has no price is left out of the price figures.</p>
+        <p><b>Coverage.</b> We read the first five pages of <code>new_pools</code> (100 pools) every 90 seconds, which is more than the launch rate we observed, but this is a sample of what the feed listed, not a census of Solana. "Launchpad" is the DEX that CoinGecko reports for the pool.</p>
         <p><b>Counting pools.</b> One token can appear in multiple pools, including a Pump.fun bonding curve and a later PumpSwap pool. Each column includes only pools checked at that age. Launchpads with fewer than 20 recorded pools are grouped together.</p>
       </div>
     </section>

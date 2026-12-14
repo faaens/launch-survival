@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 BASE = "https://api.geckoterminal.com/api/v2"
 HORIZONS = {"1h": 60, "6h": 360, "24h": 1440}
 DEAD_LIQUIDITY = 500.0
-PAGES = 3
+PAGES = 5  # 20 pools a page; launches peak near 30 a minute, and we poll every 90 seconds
 UA = {"Accept": "application/json", "User-Agent": "launch-survival/0.1"}
 
 SCHEMA = """
@@ -24,6 +24,7 @@ create table if not exists checks(
   alive integer, primary key(address, horizon));
 create table if not exists misses(address text, horizon text, n integer, primary key(address, horizon));
 """
+MIGRATIONS = ["alter table checks add column tx_m30 integer", "alter table checks add column tx_h1 integer"]
 
 
 def now() -> datetime:
@@ -60,6 +61,11 @@ def connect(path: str) -> sqlite3.Connection:
     db = sqlite3.connect(path)
     db.execute("pragma journal_mode=wal")
     db.executescript(SCHEMA)
+    for m in MIGRATIONS:
+        try:
+            db.execute(m)
+        except sqlite3.OperationalError:
+            pass  # column already there
     return db
 
 
@@ -105,12 +111,14 @@ def check(db: sqlite3.Connection, horizon: str, addrs: list[str]) -> int:
                                " returning n", (addr, horizon)).fetchone()[0]
                 if n < 2:
                     continue
-                db.execute("insert or replace into checks values(?,?,?,?,?,?,0)", (addr, horizon, ts, 0.0, None, None))
+                db.execute("insert or replace into checks values(?,?,?,?,?,?,0,0,0)", (addr, horizon, ts, 0.0, None, None))
             else:
                 liq = num(a.get("reserve_in_usd")) or 0.0
-                db.execute("insert or replace into checks values(?,?,?,?,?,?,?)",
+                tx = a.get("transactions") or {}
+                count = lambda w: None if w not in tx else int((tx[w] or {}).get("buys") or 0) + int((tx[w] or {}).get("sells") or 0)
+                db.execute("insert or replace into checks values(?,?,?,?,?,?,?,?,?)",
                            (addr, horizon, ts, liq, num(a.get("base_token_price_usd")),
-                            num((a.get("volume_usd") or {}).get("h24")), int(liq >= DEAD_LIQUIDITY)))
+                            num((a.get("volume_usd") or {}).get("h24")), int(liq >= DEAD_LIQUIDITY), count("m30"), count("h1")))
             done += 1
         db.commit()
     return done

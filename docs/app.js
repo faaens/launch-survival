@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 
 const byId = id => document.getElementById(id);
 const escapeHtml = value => String(value).replace(/[&<>"]/g, c =>
@@ -7,18 +7,15 @@ const count = n => n.toLocaleString("en-US");
 const percent = n => n == null ? "—" : n.toFixed(1).replace("-", "−") + "%";
 const timestamp = iso => new Date(iso).toUTCString().slice(5, -4) + " UTC";
 const checks = ["1h", "6h", "24h"];
-const intervals = {
-  "1h": "between their first few minutes and the one-hour mark",
-  "6h": "between hours 1 and 6",
-  "24h": "between hours 6 and 24"
-};
+const ages = { "1h": "one hour", "6h": "six hours", "24h": "24 hours" };
+const MIN_N = 20; // smaller groups are shown as "too few" rather than as a precise percentage
 
 function render(data) {
   const { horizons, launchpads, pools } = data;
   const pads = Object.keys(launchpads);
   const available = checks.filter(h => horizons[h]?.all?.n);
   const pending = checks.filter(h => !available.includes(h));
-  const latest = available.filter(h => horizons[h].all.n >= 50).at(-1);
+  const latest = available.filter(h => (horizons[h].all.n_trading || 0) >= 50).at(-1);
 
   byId("updated").dateTime = data.generated_at;
   byId("updated").textContent = "Updated " + timestamp(data.generated_at);
@@ -27,11 +24,11 @@ function render(data) {
     : "No pools recorded yet.";
 
   if (latest) {
-    const { trading_pct, n } = horizons[latest].all;
+    const { trading_pct, trading_ci, n_trading } = horizons[latest].all;
     byId("headline").innerHTML = `<strong>${percent(100 - trading_pct)}</strong>
-      <span>of new Solana pools had no trades ${intervals[latest]}.</span>`;
-    byId("lede").innerHTML = `Of the <b>${count(pools)}</b> pools recorded, <b>${count(n)}</b> reached the ${latest} check.
-      We detected trades in <b>${percent(trading_pct)}</b> of those pools${latest === "1h" ? " after our first look, about two minutes after launch" : ""}.`;
+      <span>of new Solana pools had no trades in the half hour before they turned ${ages[latest]} old.</span>`;
+    byId("lede").innerHTML = `Of the <b>${count(pools)}</b> pools recorded so far, <b>${count(n_trading)}</b> have reached the ${latest} check with trade counts.
+      <b>${percent(trading_pct)}</b> of them were still trading (95% interval ${percent(trading_ci[0])}–${percent(trading_ci[1])}). Results are preliminary until the collection window closes.`;
   } else {
     byId("lede").textContent = `${count(pools)} pools recorded. The headline will update once 50 pools have been checked at the same age.`;
   }
@@ -49,12 +46,13 @@ function render(data) {
       const cells = available.map(h => {
         const r = horizons[h][key];
         if (!r?.n) return '<td class="missing">No checks</td>';
+        if ((activity ? r.n_trading : r.n) < MIN_N) return `<td class="missing">Too few (n=${count(activity ? r.n_trading : r.n)})</td>`;
         if (!activity) {
           return `<td><div>${r.median_return_pct > 0 ? "+" : ""}${percent(r.median_return_pct)}
             <small>${percent(r.up_pct)} up</small></div></td>`;
         }
         return `<td><div><i aria-hidden="true" style="--share:${r.trading_pct}%"></i>
-          <b>${percent(r.trading_pct)}</b><small>n=${count(r.n)}</small></div></td>`;
+          <b title="95% interval ${percent(r.trading_ci[0])}–${percent(r.trading_ci[1])}">${percent(r.trading_pct)}</b><small>±${((r.trading_ci[1] - r.trading_ci[0]) / 2).toFixed(0)} · n=${count(r.n_trading)}</small></div></td>`;
       }).join("");
       return `<tr><th scope="row">${label}</th>${cells}</tr>`;
     }).join("");

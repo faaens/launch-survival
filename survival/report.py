@@ -1,15 +1,19 @@
-"""Turn survival.db into docs/data.json for the static dashboard.
+"""Turn survival.db into docs/data.json and docs/pools.csv for the static dashboard.
 
-A launch is "still trading" at a checkpoint when its pool had at least one trade since the
-previous checkpoint (launch, 1h, 6h): its 24h volume grew or its last-trade price moved.
+"Still trading" at a checkpoint (1h, 6h, 24h after pool creation) means the pool had at least one
+buy or sell in the 30 minutes before the check, as counted by CoinGecko's onchain API
+(transactions.m30). Every checkpoint uses the same 30-minute window, so horizons compare fairly.
+Checks recorded before the collector stored these counts are left out of the trading metric.
 "Tradable" means the pool still reports at least $1,000 of liquidity.
 "Holds value" means the price is at least half of the price when we first saw the pool.
-Pools that vanished from the API count as dead with a -100% return.
+Pools that vanished from the API (missing on two checks in a row) count as not trading, with a
+-100% return. A pool that is present but has no price is left out of the price statistics.
 """
 from __future__ import annotations
 
 import csv
 import json
+import math
 import sqlite3
 import statistics as st
 import sys
@@ -31,21 +35,24 @@ def pct(n: int, d: int) -> float | None:
     return round(100 * n / d, 1) if d else None
 
 
+def wilson(k: int, n: int, z: float = 1.96) -> list[float] | None:
+    """95% confidence interval for a share, in percent."""
+    if not n:
+        return None
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [round(100 * max(0.0, c - h), 1), round(100 * min(1.0, c + h), 1)]
+
+
 def build(db: sqlite3.Connection) -> dict:
     pools = {r[0]: r for r in db.execute("select address, dex, created_at, liquidity0, price0 from pools")}
+    cols = {r[1] for r in db.execute("pragma table_info(checks)")}
+    tx = "tx_m30" if "tx_m30" in cols else "null"
     checks = defaultdict(dict)
-    for addr, h, liq, price, vol, alive in db.execute("select address, horizon, liquidity, price, volume_h24, alive from checks"):
-        checks[h][addr] = (liq or 0.0, price, vol, alive)
-    prev_h = {"1h": None, "6h": "1h", "24h": "6h"}
-
-    def trading(h: str, addr: str, price, vol, p0) -> bool:
-        if price is None:
-            return False  # pool vanished
-        prev = checks[prev_h[h]].get(addr) if prev_h[h] else None
-        if prev is None:
-            return abs(price - p0) > 1e-12 * max(abs(p0), 1e-30) if p0 else False
-        _, pp, pv, _ = prev
-        return (vol or 0) > (pv or 0) + 0.01 or (pp is not None and abs(price - pp) > 1e-12 * max(abs(pp), 1e-30))
+    for addr, h, liq, price, alive, m30 in db.execute(f"select address, horizon, liquidity, price, alive, {tx} from checks"):
+        checks[h][addr] = (liq or 0.0, price, alive, m30)
 
     counts = Counter(p[1] for p in pools.values())
     group = lambda dex: dex if counts[dex] >= MIN_GROUP else "other"
@@ -53,27 +60,38 @@ def build(db: sqlite3.Connection) -> dict:
     out_h = {}
     for h in HORIZONS:
         rows = defaultdict(list)
-        for addr, (liq, price, vol, _) in checks[h].items():
+        for addr, (liq, price, alive, m30) in checks[h].items():
             p = pools.get(addr)
             if not p:
                 continue
             p0 = p[4]
-            ret = -100.0 if not price or not p0 else 100 * (price / p0 - 1)
-            rows[group(p[1])].append((liq >= TRADABLE, bool(price is not None and p0 and price >= 0.5 * p0), ret, liq, trading(h, addr, price, vol, p0), price is None))
-            rows["all"].append(rows[group(p[1])][-1])
-        out_h[h] = {
-            g: {
+            vanished = price is None and not alive and liq == 0.0 and m30 in (0, None)
+            if vanished:
+                ret, trading = -100.0, False
+            else:
+                ret = 100 * (price / p0 - 1) if price and p0 else None
+                trading = None if m30 is None else m30 > 0
+            row = (liq >= TRADABLE, ret is not None and ret >= -50, ret, liq, trading, vanished)
+            rows[group(p[1])].append(row)
+            rows["all"].append(row)
+
+        def summary(v):
+            act = [x[4] for x in v if x[4] is not None]
+            rets = [x[2] for x in v if x[2] is not None]
+            k = sum(act)
+            return {
                 "n": len(v),
+                "n_trading": len(act),
+                "trading_pct": pct(k, len(act)),
+                "trading_ci": wilson(k, len(act)),
                 "tradable_pct": pct(sum(1 for x in v if x[0]), len(v)),
-                "trading_pct": pct(sum(1 for x in v if x[4]), len(v)),
                 "vanished_pct": pct(sum(1 for x in v if x[5]), len(v)),
-                "holding_pct": pct(sum(1 for x in v if x[1]), len(v)),
-                "median_return_pct": round(st.median(x[2] for x in v), 1),
-                "up_pct": pct(sum(1 for x in v if x[2] > 0), len(v)),
+                "holding_pct": pct(sum(1 for x in v if x[1]), len(rets)),
+                "median_return_pct": round(st.median(rets), 1) if rets else None,
+                "up_pct": pct(sum(1 for r in rets if r > 0), len(rets)),
                 "median_liquidity": round(st.median(x[3] for x in v)),
             }
-            for g, v in rows.items() if v
-        }
+        out_h[h] = {g: summary(v) for g, v in rows.items() if v}
 
     hourly = defaultdict(Counter)
     for _, dex, created, *_ in pools.values():
@@ -94,11 +112,13 @@ def build(db: sqlite3.Connection) -> dict:
 def export_csv(db: sqlite3.Connection, path: str) -> int:
     """One row per pool with its checks, so every number on the page can be traced to Solana addresses."""
     checks = defaultdict(dict)
-    for addr, h, liq, price, vol in db.execute("select address, horizon, liquidity, price, volume_h24 from checks"):
-        checks[addr][h] = (liq, price, vol)
+    cols_db = {r[1] for r in db.execute("pragma table_info(checks)")}
+    tx = "tx_m30" if "tx_m30" in cols_db else "null"
+    for addr, h, liq, price, vol, m30 in db.execute(f"select address, horizon, liquidity, price, volume_h24, {tx} from checks"):
+        checks[addr][h] = (liq, price, vol, m30)
     cols = ["pool", "token_mint", "launchpad", "created_at", "first_seen", "liquidity0_usd", "price0_usd"]
     for h in HORIZONS:
-        cols += [f"liquidity_{h}_usd", f"price_{h}_usd", f"volume24h_{h}_usd"]
+        cols += [f"liquidity_{h}_usd", f"price_{h}_usd", f"volume24h_{h}_usd", f"trades_last30m_{h}"]
     n = 0
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -107,7 +127,7 @@ def export_csv(db: sqlite3.Connection, path: str) -> int:
                 "select address, token, dex, created_at, first_seen, liquidity0, price0 from pools order by created_at"):
             row = [addr, token, dex, created, seen, liq0, p0]
             for h in HORIZONS:
-                row += list(checks[addr].get(h, (None, None, None)))
+                row += list(checks[addr].get(h, (None, None, None, None)))
             w.writerow(row)
             n += 1
     return n
