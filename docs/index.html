@@ -1,0 +1,54 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Launch Survival — The first 24 hours of Solana pools</title>
+  <meta name="description" content="Track trading activity and returns for new Solana pools by launchpad at 1, 6 and 24 hours, using CoinGecko onchain data.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">Launch Survival</div>
+    <span>Solana</span>
+    <time id="updated"></time>
+  </header>
+  <main>
+    <article id="lead" aria-live="polite">
+      <h1 id="headline">How long do new Solana pools keep trading?</h1>
+      <p id="lede">Loading the latest checks…</p>
+      <noscript>Enable JavaScript to read the tables or <a href="data.json">download the data</a>.</noscript>
+    </article>
+    <section>
+      <h2>Still trading</h2>
+      <p>Share of checked pools with at least one detected trade since the previous check. Each bar spans 0–100%.</p>
+      <div id="survival"></div>
+    </section>
+    <section>
+      <h2>Price returns</h2>
+      <p>Median change from the first observed price and the share of pools above that price. Vanished pools count as −100%.</p>
+      <div id="returns"></div>
+    </section>
+    <section>
+      <h2>Launches per hour</h2>
+      <p>Pool creation times in UTC. The first and last hours may cover only part of the hour.</p>
+      <div id="hourly"></div>
+    </section>
+    <section class="method">
+      <h2>How we counted</h2>
+      <div>
+        <p><b>Recording window.</b> <span id="window"></span> We recorded new Solana pools from GeckoTerminal through the keyless public <a href="https://www.coingecko.com/en/api">CoinGecko onchain API</a> endpoint <code>new_pools</code>. We check pools with <code>pools/multi</code> at 1, 6 and 24 hours after creation.</p>
+        <p><b>Trading activity.</b> At the first check we look for a change in the last trade price. Later, a price change or an increase in 24-hour volume signals a trade. This can miss trades at unchanged prices. A pool can resume trading after a quiet interval.</p>
+        <p><b>Liquidity and price.</b> Some pools report unusual liquidity, so we use activity to measure survival. The first price we see may be minutes after creation. Pools that vanish from the API count as inactive with a −100% return.</p>
+        <p><b>Counting pools.</b> One token can appear in multiple pools, including a Pump.fun bonding curve and a later PumpSwap pool. Each column includes only pools checked at that age. Launchpads with fewer than 20 recorded pools are grouped together.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="data.json">Download data (JSON)</a>
+    <a href="https://github.com/fogvale/launch-survival">Source code</a>
+    <span>Not financial advice</span>
+  </footer>
+</body>
+</html>

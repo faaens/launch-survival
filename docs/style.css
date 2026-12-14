@@ -1,0 +1,132 @@
+﻿* { box-sizing: border-box }
+:root {
+  --ink: #171b19;
+  --quiet: #505954;
+  --rule: #cbd2ce;
+  --active: #00634e;
+  --mono: Consolas, "Courier New", monospace;
+}
+body {
+  max-width: 1080px;
+  width: 90%;
+  margin: 0 auto;
+  color: var(--ink);
+  background: white;
+  font: 16px/1.45 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+header, footer, .pending, .legend, .breakdown {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+header {
+  padding: 26px 0 12px;
+  border-bottom: 4px solid;
+}
+.brand {
+  font: bold 34px/1 Georgia, serif;
+  letter-spacing: -.055em;
+}
+header span, time, .pending, .hint, footer {
+  font: 13px/1.4 var(--mono);
+  color: var(--quiet);
+}
+header span { text-transform: uppercase; letter-spacing: .13em }
+time, footer span { margin-left: auto }
+article { padding: 42px 0 30px }
+h1, h2, p { margin: 0 }
+h1, h2 {
+  font: bold clamp(36px, 4vw, 52px)/1.04 Georgia, serif;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+h1 { display: flex; align-items: center; gap: 4% }
+h1 strong {
+  font: bold min(13vw, 156px)/1 Arial, sans-serif;
+  letter-spacing: -.085em;
+  margin-left: -.035em;
+  color: #b33518;
+}
+#lede { margin-top: 21px; font-size: 19px }
+section { border-top: 2px solid; padding: 22px 0 42px }
+h2 { font-size: 35px }
+section > p { margin: 7px 0 20px; color: var(--quiet) }
+table { width: 100%; border-collapse: collapse; table-layout: fixed }
+th, td { padding: 12px 0; border-bottom: 1px solid var(--rule); text-align: right }
+th:first-child { width: 26%; text-align: left }
+td, thead th { padding-left: 24px; font: 17px/1.25 var(--mono) }
+thead th { border-block: 1px solid var(--ink); font-weight: bold; padding-block: 8px }
+thead th:first-child { padding-left: 0 }
+tbody th { font-weight: 400 }
+tbody tr:first-child > * { font-weight: bold; border-color: var(--ink) }
+td div { display: flex; align-items: center; justify-content: flex-end; gap: 12px }
+small, .missing { color: var(--quiet); font: 14px/1.3 var(--mono) }
+thead small { margin-left: 12px }
+td small { min-width: 10ch }
+td i, .track { flex: 1; background: #e4eae7; height: 12px }
+td i::before { content: ""; display: block; width: var(--share); height: 100%; background: var(--active) }
+td b { min-width: 6ch; color: var(--active) }
+.pending { padding-top: 12px; justify-content: flex-end }
+.legend, .breakdown { font-size: 14px; margin-bottom: 20px }
+.legend i { display: inline-block; width: 11px; height: 11px; margin-right: 6px }
+.legend b, .breakdown b { font-family: var(--mono) }
+.hint { margin-bottom: 8px }
+summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--rule);
+  font: 15px var(--mono);
+}
+summary::before { content: "+" }
+details[open] summary::before { content: "−" }
+summary:hover, summary:focus-visible { background: #f1f5f3 }
+summary b { width: 7ch; text-align: right }
+.track { height: 20px }
+.track span { display: flex; height: 100% }
+.method > div { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 48px; margin-top: 18px }
+.method p { font-size: 15px; line-height: 1.55 }
+a { color: inherit; text-underline-offset: 3px }
+footer { border-top: 1px solid; padding: 18px 0 40px }
+
+@media (max-width: 1040px) {
+  .cols-3 td div { flex-wrap: wrap; gap: 3px 8px }
+  .cols-3 td i { flex-basis: 100% }
+  .cols-3 thead small { display: block }
+}
+@media (max-width: 760px) {
+  header { gap: 6px 16px; padding-top: 18px }
+  .brand { font-size: 29px }
+  time, footer span { width: 100%; margin: 0 }
+  article { padding: 24px 0 }
+  h1 { display: block; font-size: clamp(32px, 6vw, 40px) }
+  h1 strong { display: block; font-size: min(28vw, 122px); margin-bottom: 8px }
+  #lede { font-size: 17px; margin-top: 14px }
+  section { padding: 18px 0 30px }
+  h2 { font-size: 29px }
+  section > p { font-size: 15px; margin-bottom: 14px }
+  th:first-child { width: 32% }
+  tbody th { font-size: 14px; line-height: 1.2; overflow-wrap: anywhere }
+  td, thead th { padding-left: 8px; font-size: 15px }
+  td div, .cols-3 td div { display: grid; gap: 4px; justify-content: stretch }
+  td i { height: 7px }
+  td b, td small { min-width: 0 }
+  small, .missing { font-size: 12px }
+  thead small { display: block; margin: 2px 0 0 }
+  .cols-1 td div { display: flex; gap: 7px }
+  .cols-1 td small { min-width: 7ch }
+  #returns .cols-1 td small { min-width: 10ch }
+  .pending { justify-content: start; gap: 4px 16px; font-size: 12px }
+  summary { font-size: 13px; gap: 6px }
+  .legend, .breakdown { gap: 6px 14px }
+  .method > div { grid-template-columns: 1fr }
+}
+@media (max-width: 480px) {
+  .cols-3 thead small { font-size: 11px; text-wrap: balance }
+  .cols-3 td small { font-size: 11px }
+  .cols-3 th:first-child { width: 30% }
+}
