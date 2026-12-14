@@ -38,7 +38,7 @@ The subject of the study is Solana itself: every pool is a Solana program accoun
 - The **first price** is the price when we first saw the pool, usually within a few minutes of creation, not the very first trade.
 - One token can have several pools (for example a Pump.fun bonding curve and, after it graduates, a PumpSwap pool). Each pool is counted on its own.
 - The window is the time the collector ran, shown on the page: one stretch of about a day and a half, not all of Solana's history. The collector was paused for about five minutes at 15:52 UTC on 14 December. Results on the page are preliminary until the window closes.
-- **Coverage:** five pages of `new_pools` (100 pools) every 90 seconds is above the launch rate we saw, but it is a sample of what the feed listed, not a census. "Launchpad" is the DEX that CoinGecko reports for the pool.
+- **Coverage:** five pages of `new_pools` (100 pools) every 90 seconds is above the launch rate we saw, but it is a sample of what the feed listed, not a census. Until 16:30 UTC on 14 December the collector read three pages (60 pools), and some 90-second cycles hit that cap, so launches in those busy minutes are under-counted. "Launchpad" is the DEX that CoinGecko reports for the pool.
 - A pool that is present but has no price is left out of the price figures instead of counting as −100%.
 
 ## Run it yourself
