@@ -1,156 +1,354 @@
 {
- "generated_at": "2026-12-14T16:13:21+00:00",
+ "generated_at": "2026-12-14T21:11:35+00:00",
  "window": {
   "from": "2026-12-14T14:07:05Z",
-  "to": "2026-12-14T16:11:51Z"
+  "to": "2026-12-14T21:03:48Z"
  },
- "pools": 3098,
+ "pools": 13303,
  "tradable_usd": 1000.0,
  "launchpads": {
   "pump-fun": {
    "name": "Pump.fun (bonding curve)",
-   "launches": 2498
+   "launches": 11041
   },
   "pumpswap": {
    "name": "PumpSwap",
-   "launches": 238
+   "launches": 862
   },
   "meteora-damm-v2": {
    "name": "Meteora DAMM v2",
-   "launches": 162
+   "launches": 558
   },
   "meteora-dbc": {
    "name": "Meteora DBC",
-   "launches": 105
+   "launches": 383
   },
   "raydium-launchlab": {
    "name": "Raydium LaunchLab",
-   "launches": 38
+   "launches": 210
+  },
+  "stonkfun": {
+   "name": "stonkfun",
+   "launches": 112
   },
   "other": {
    "name": "Other launchpads",
-   "launches": 37
+   "launches": 56
   },
   "bags-fm": {
    "name": "Bags",
-   "launches": 20
+   "launches": 49
+  },
+  "raydium": {
+   "name": "Raydium AMM",
+   "launches": 32
   }
  },
  "horizons": {
   "1h": {
    "pump-fun": {
-    "n": 1334,
-    "n_trading": 16,
-    "trading_pct": 12.5,
+    "n": 10260,
+    "n_trading": 8942,
+    "trading_pct": 11.8,
     "trading_ci": [
-     3.5,
-     36.0
+     11.2,
+     12.5
     ],
-    "tradable_pct": 65.3,
+    "tradable_pct": 66.6,
     "vanished_pct": 0.0,
-    "holding_pct": 85.5,
+    "holding_pct": 86.8,
     "median_return_pct": 0.0,
-    "up_pct": 14.6,
-    "median_liquidity": 1286
+    "up_pct": 12.1,
+    "median_liquidity": 1270
    },
    "all": {
-    "n": 1714,
-    "n_trading": 20,
-    "trading_pct": 10.0,
+    "n": 12350,
+    "n_trading": 10656,
+    "trading_pct": 13.5,
     "trading_ci": [
-     2.8,
-     30.1
+     12.9,
+     14.2
     ],
-    "tradable_pct": 55.8,
+    "tradable_pct": 60.6,
     "vanished_pct": 0.0,
-    "holding_pct": 82.9,
+    "holding_pct": 85.0,
     "median_return_pct": 0.0,
-    "up_pct": 19.4,
-    "median_liquidity": 1281
+    "up_pct": 15.7,
+    "median_liquidity": 1267
    },
    "pumpswap": {
-    "n": 154,
-    "n_trading": 1,
-    "trading_pct": 0.0,
+    "n": 805,
+    "n_trading": 652,
+    "trading_pct": 38.3,
     "trading_ci": [
-     0.0,
-     79.3
+     34.7,
+     42.1
     ],
-    "tradable_pct": 22.7,
+    "tradable_pct": 26.0,
     "vanished_pct": 0.0,
-    "holding_pct": 63.6,
+    "holding_pct": 63.2,
     "median_return_pct": 0.0,
-    "up_pct": 40.9,
+    "up_pct": 45.6,
     "median_liquidity": 0
    },
    "meteora-damm-v2": {
-    "n": 114,
-    "n_trading": 2,
-    "trading_pct": 0.0,
+    "n": 502,
+    "n_trading": 390,
+    "trading_pct": 13.3,
     "trading_ci": [
-     0.0,
-     65.8
+     10.3,
+     17.1
     ],
-    "tradable_pct": 3.5,
+    "tradable_pct": 5.6,
     "vanished_pct": 0.0,
-    "holding_pct": 66.7,
+    "holding_pct": 67.5,
     "median_return_pct": 0.0,
-    "up_pct": 42.1,
+    "up_pct": 41.4,
     "median_liquidity": 0
    },
    "meteora-dbc": {
-    "n": 61,
-    "n_trading": 0,
-    "trading_pct": null,
-    "trading_ci": null,
-    "tradable_pct": 11.5,
+    "n": 350,
+    "n_trading": 289,
+    "trading_pct": 8.3,
+    "trading_ci": [
+     5.6,
+     12.1
+    ],
+    "tradable_pct": 22.9,
     "vanished_pct": 0.0,
-    "holding_pct": 98.4,
+    "holding_pct": 96.9,
     "median_return_pct": 0.0,
-    "up_pct": 18.0,
+    "up_pct": 14.9,
     "median_liquidity": 0
    },
    "bags-fm": {
-    "n": 6,
-    "n_trading": 1,
-    "trading_pct": 0.0,
+    "n": 49,
+    "n_trading": 44,
+    "trading_pct": 15.9,
     "trading_ci": [
-     0.0,
-     79.3
+     7.9,
+     29.4
     ],
-    "tradable_pct": 33.3,
+    "tradable_pct": 46.9,
     "vanished_pct": 0.0,
-    "holding_pct": 100.0,
-    "median_return_pct": 5.0,
-    "up_pct": 83.3,
+    "holding_pct": 98.0,
+    "median_return_pct": 0.0,
+    "up_pct": 44.9,
     "median_liquidity": 0
    },
    "raydium-launchlab": {
-    "n": 26,
-    "n_trading": 0,
-    "trading_pct": null,
-    "trading_ci": null,
-    "tradable_pct": 96.2,
+    "n": 191,
+    "n_trading": 165,
+    "trading_pct": 9.7,
+    "trading_ci": [
+     6.1,
+     15.2
+    ],
+    "tradable_pct": 84.8,
     "vanished_pct": 0.0,
-    "holding_pct": 88.5,
-    "median_return_pct": -1.7,
-    "up_pct": 11.5,
-    "median_liquidity": 1625
+    "holding_pct": 93.7,
+    "median_return_pct": -4.0,
+    "up_pct": 6.8,
+    "median_liquidity": 1610
    },
    "other": {
-    "n": 19,
-    "n_trading": 0,
-    "trading_pct": null,
-    "trading_ci": null,
-    "tradable_pct": 63.2,
+    "n": 54,
+    "n_trading": 45,
+    "trading_pct": 28.9,
+    "trading_ci": [
+     17.7,
+     43.4
+    ],
+    "tradable_pct": 59.3,
     "vanished_pct": 0.0,
-    "holding_pct": 94.7,
+    "holding_pct": 90.7,
     "median_return_pct": 0.0,
-    "up_pct": 42.1,
-    "median_liquidity": 1644
+    "up_pct": 37.0,
+    "median_liquidity": 1454
+   },
+   "raydium": {
+    "n": 31,
+    "n_trading": 27,
+    "trading_pct": 55.6,
+    "trading_ci": [
+     37.3,
+     72.4
+    ],
+    "tradable_pct": 22.6,
+    "vanished_pct": 0.0,
+    "holding_pct": 87.1,
+    "median_return_pct": 0.0,
+    "up_pct": 41.9,
+    "median_liquidity": 34
+   },
+   "stonkfun": {
+    "n": 108,
+    "n_trading": 102,
+    "trading_pct": 9.8,
+    "trading_ci": [
+     5.4,
+     17.1
+    ],
+    "tradable_pct": 99.1,
+    "vanished_pct": 0.0,
+    "holding_pct": 93.5,
+    "median_return_pct": 0.0,
+    "up_pct": 8.3,
+    "median_liquidity": 1659
    }
   },
-  "6h": {},
+  "6h": {
+   "pump-fun": {
+    "n": 1158,
+    "n_trading": 1158,
+    "trading_pct": 1.8,
+    "trading_ci": [
+     1.2,
+     2.8
+    ],
+    "tradable_pct": 64.7,
+    "vanished_pct": 0.0,
+    "holding_pct": 85.4,
+    "median_return_pct": 0.0,
+    "up_pct": 14.2,
+    "median_liquidity": 1261
+   },
+   "all": {
+    "n": 1475,
+    "n_trading": 1475,
+    "trading_pct": 3.3,
+    "trading_ci": [
+     2.5,
+     4.3
+    ],
+    "tradable_pct": 54.8,
+    "vanished_pct": 0.0,
+    "holding_pct": 82.0,
+    "median_return_pct": 0.0,
+    "up_pct": 17.6,
+    "median_liquidity": 1255
+   },
+   "pumpswap": {
+    "n": 130,
+    "n_trading": 130,
+    "trading_pct": 16.2,
+    "trading_ci": [
+     10.8,
+     23.4
+    ],
+    "tradable_pct": 14.6,
+    "vanished_pct": 0.0,
+    "holding_pct": 53.8,
+    "median_return_pct": -30.8,
+    "up_pct": 25.4,
+    "median_liquidity": 0
+   },
+   "meteora-damm-v2": {
+    "n": 91,
+    "n_trading": 91,
+    "trading_pct": 1.1,
+    "trading_ci": [
+     0.2,
+     6.0
+    ],
+    "tradable_pct": 2.2,
+    "vanished_pct": 0.0,
+    "holding_pct": 65.9,
+    "median_return_pct": 0.0,
+    "up_pct": 47.3,
+    "median_liquidity": 0
+   },
+   "meteora-dbc": {
+    "n": 50,
+    "n_trading": 50,
+    "trading_pct": 2.0,
+    "trading_ci": [
+     0.4,
+     10.5
+    ],
+    "tradable_pct": 10.0,
+    "vanished_pct": 0.0,
+    "holding_pct": 98.0,
+    "median_return_pct": 0.0,
+    "up_pct": 12.0,
+    "median_liquidity": 0
+   },
+   "bags-fm": {
+    "n": 5,
+    "n_trading": 5,
+    "trading_pct": 0.0,
+    "trading_ci": [
+     0.0,
+     43.4
+    ],
+    "tradable_pct": 40.0,
+    "vanished_pct": 0.0,
+    "holding_pct": 100.0,
+    "median_return_pct": 1.5,
+    "up_pct": 80.0,
+    "median_liquidity": 0
+   },
+   "raydium-launchlab": {
+    "n": 23,
+    "n_trading": 23,
+    "trading_pct": 4.3,
+    "trading_ci": [
+     0.8,
+     21.0
+    ],
+    "tradable_pct": 95.7,
+    "vanished_pct": 0.0,
+    "holding_pct": 87.0,
+    "median_return_pct": -5.5,
+    "up_pct": 4.3,
+    "median_liquidity": 1593
+   },
+   "other": {
+    "n": 8,
+    "n_trading": 8,
+    "trading_pct": 37.5,
+    "trading_ci": [
+     13.7,
+     69.4
+    ],
+    "tradable_pct": 50.0,
+    "vanished_pct": 0.0,
+    "holding_pct": 87.5,
+    "median_return_pct": -6.3,
+    "up_pct": 37.5,
+    "median_liquidity": 759
+   },
+   "raydium": {
+    "n": 4,
+    "n_trading": 4,
+    "trading_pct": 0.0,
+    "trading_ci": [
+     0.0,
+     49.0
+    ],
+    "tradable_pct": 0.0,
+    "vanished_pct": 0.0,
+    "holding_pct": 100.0,
+    "median_return_pct": 0.4,
+    "up_pct": 50.0,
+    "median_liquidity": 14
+   },
+   "stonkfun": {
+    "n": 6,
+    "n_trading": 6,
+    "trading_pct": 0.0,
+    "trading_ci": [
+     0.0,
+     39.0
+    ],
+    "tradable_pct": 100.0,
+    "vanished_pct": 0.0,
+    "holding_pct": 83.3,
+    "median_return_pct": 0.0,
+    "up_pct": 33.3,
+    "median_liquidity": 1699
+   }
+  },
   "24h": {}
  },
  "hourly": [
@@ -162,7 +360,9 @@
    "meteora-dbc": 48,
    "bags-fm": 5,
    "raydium-launchlab": 23,
-   "other": 17
+   "other": 7,
+   "raydium": 4,
+   "stonkfun": 6
   },
   {
    "hour": "2026-12-14T15:00Z",
@@ -170,18 +370,78 @@
    "meteora-dbc": 39,
    "meteora-damm-v2": 66,
    "pumpswap": 93,
-   "other": 16,
+   "other": 10,
    "raydium-launchlab": 15,
-   "bags-fm": 13
+   "bags-fm": 13,
+   "stonkfun": 6
   },
   {
    "hour": "2026-12-14T16:00Z",
-   "pump-fun": 294,
-   "meteora-dbc": 18,
-   "other": 4,
-   "meteora-damm-v2": 7,
-   "pumpswap": 19,
-   "bags-fm": 2
+   "pump-fun": 1735,
+   "meteora-dbc": 79,
+   "stonkfun": 61,
+   "meteora-damm-v2": 83,
+   "pumpswap": 147,
+   "bags-fm": 7,
+   "raydium-launchlab": 38,
+   "other": 7,
+   "raydium": 6
+  },
+  {
+   "hour": "2026-12-14T17:00Z",
+   "pump-fun": 2038,
+   "stonkfun": 20,
+   "pumpswap": 157,
+   "meteora-damm-v2": 83,
+   "meteora-dbc": 53,
+   "raydium-launchlab": 37,
+   "raydium": 8,
+   "bags-fm": 10,
+   "other": 12
+  },
+  {
+   "hour": "2026-12-14T18:00Z",
+   "pump-fun": 1873,
+   "pumpswap": 124,
+   "meteora-damm-v2": 67,
+   "bags-fm": 7,
+   "meteora-dbc": 47,
+   "raydium-launchlab": 22,
+   "other": 9,
+   "raydium": 8,
+   "stonkfun": 4
+  },
+  {
+   "hour": "2026-12-14T19:00Z",
+   "pump-fun": 2206,
+   "raydium-launchlab": 49,
+   "meteora-damm-v2": 102,
+   "pumpswap": 140,
+   "meteora-dbc": 75,
+   "other": 9,
+   "stonkfun": 9,
+   "bags-fm": 6,
+   "raydium": 5
+  },
+  {
+   "hour": "2026-12-14T20:00Z",
+   "stonkfun": 6,
+   "pump-fun": 950,
+   "pumpswap": 72,
+   "meteora-damm-v2": 63,
+   "meteora-dbc": 40,
+   "raydium-launchlab": 25,
+   "bags-fm": 1,
+   "other": 2,
+   "raydium": 1
+  },
+  {
+   "hour": "2026-12-14T21:00Z",
+   "pump-fun": 35,
+   "meteora-damm-v2": 5,
+   "pumpswap": 3,
+   "raydium-launchlab": 1,
+   "meteora-dbc": 2
   }
  ]
 }
